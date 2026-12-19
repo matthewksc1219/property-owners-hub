@@ -6,3 +6,7 @@ Features: management-fee records (record only, never collect; one-tap monthly ch
 
 Use: open `index.html`; first open needs network, then works offline. Tests: `node tests/test_core.js`. Docs in `docs/`.
 Boundaries: no money collection, no auto-sent notices, not legal/accounting advice. GitHub only, not Cloudflare.
+
+## License
+
+MIT License — open source, free for anyone to use. See [LICENSE](LICENSE).

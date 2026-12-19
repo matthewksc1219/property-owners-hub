@@ -6,3 +6,7 @@
 
 使用：开启 `index.html`；首次开启需要网络，之后可离线。测试：`node tests/test_core.js`。详细文件见 `docs/`。
 界线：不收款、不自动发送通告、不代替法律／会计意见。只上 GitHub，不放 Cloudflare。
+
+## 授权
+
+MIT License 开源，免费、任何人都可以用。见 [LICENSE](LICENSE)。
