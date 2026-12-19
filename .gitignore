@@ -1,0 +1,6 @@
+dist/
+docs/screenshots/
+*.zip
+*.sha256
+.DS_Store
+node_modules/

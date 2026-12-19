@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="樓管好幫手 PropertyOwnersHub">
+  <rect width="512" height="512" rx="96" fill="#14532d"/>
+  <rect x="118" y="150" width="170" height="262" rx="14" fill="#ffffff"/>
+  <rect x="288" y="220" width="106" height="192" rx="14" fill="#bbf7d0"/>
+  <path d="M96 158 L203 74 L310 158 Z" fill="#b45309"/>
+  <g fill="#166534">
+    <rect x="146" y="196" width="42" height="42" rx="8"/><rect x="218" y="196" width="42" height="42" rx="8"/>
+    <rect x="146" y="264" width="42" height="42" rx="8"/><rect x="218" y="264" width="42" height="42" rx="8"/>
+    <rect x="316" y="258" width="50" height="42" rx="8"/>
+  </g>
+  <rect x="182" y="338" width="48" height="74" rx="10" fill="#b45309"/>
+  <circle cx="382" cy="132" r="52" fill="#f59e0b"/>
+  <path d="M358 132 l18 18 l34 -36" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
