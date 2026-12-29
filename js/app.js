@@ -1,4 +1,4 @@
-/* 樓管好幫手 PropertyOwnersHub v1.0.1 — local-first PWA.
+/* 樓管好幫手 PropertyOwnersHub v1.1.0 — local-first PWA.
    Resident data: localStorage on this device only. No analytics, no upload.
    Fees are records only (never collect). Notices are text only (never auto-send). */
 (function () {
@@ -635,7 +635,10 @@
         '<button type="button" class="btn btn-ghost" id="lockNowBtn">' + esc(t('lockNow')) + '</button>' : '') + '</div></section>' +
       '<section class="panel"><h3>' + esc(t('backup')) + '</h3>' +
       '<p class="muted">' + esc(t('lastBackup')) + ': ' + esc(s.lastBackup || t('neverBackup')) + '</p>' +
+      '<p class="muted">' + esc(t('encryptedHint')) + '</p>' +
+      field(t('backupPass'), input('backupPass', '', 'password', 'id="backupPass" autocomplete="new-password"')) +
       '<div class="row"><button type="button" class="btn btn-primary" id="exportBackupBtn">' + esc(t('exportBackup')) + '</button>' +
+      '<button type="button" class="btn" id="exportEncryptedBtn">' + esc(t('exportEncrypted')) + '</button>' +
       '<label class="btn" style="display:inline-flex;align-items:center">' + esc(t('importBackup')) +
       '<input type="file" id="importBackupFile" accept=".json,application/json" class="sr"></label>' +
       '<button type="button" class="btn" id="demoBtn2">' + esc(t('demoData')) + '</button>' +
@@ -936,10 +939,32 @@
       download('propertyownershub-backup-' + C.todayStr() + '.json', JSON.stringify(C.exportState(state), null, 2), 'application/json');
       state.settings.lastBackup = C.todayStr(); save(); render();
     });
+    on('exportEncryptedBtn', 'click', function () {
+      if (!guard('exportData')) return;
+      var passEl = document.getElementById('backupPass');
+      var pass = passEl ? passEl.value : '';
+      if (!pass || pass.length < 8) { toast(t('passTooShort')); return; }
+      C.encryptBackup(state, pass).then(function (j) {
+        download('propertyownershub-encrypted-backup-' + C.todayStr() + '.json', JSON.stringify(j, null, 2), 'application/json');
+        if (passEl) passEl.value = '';
+        state.settings.lastBackup = C.todayStr(); save(); render();
+      }).catch(function () { toast(t('decryptFail')); });
+    });
     on('importBackupFile', 'change', function (e) {
       if (!guard('manageSettings')) return;
       var f = e.target.files[0]; if (!f) return;
       f.text().then(function (text) {
+        var parsed = null;
+        try { parsed = JSON.parse(text); } catch (err) { parsed = null; }
+        if (parsed && C.isEncryptedBackup(parsed)) {
+          var passEl = document.getElementById('backupPass');
+          var pass = passEl ? passEl.value : '';
+          if (!pass || pass.length < 8) { toast(t('passTooShort')); return; }
+          C.decryptBackup(parsed, pass).then(function (plain) {
+            state = C.importState(plain); save(); render(); toast(t('imported'));
+          }).catch(function () { toast(t('decryptFail')); });
+          return;
+        }
         try { state = C.importState(text); save(); render(); toast(t('imported')); }
         catch (err) { toast(t('required')); }
       });

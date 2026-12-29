@@ -162,5 +162,24 @@ ok(manifest.display === 'standalone' && manifest.icons.length >= 2, 'PWA manifes
 ['assets/icon.svg', 'sw.js', 'css/styles.css', 'README.md', '.github/workflows/build.yml'].forEach(f =>
   ok(fs.existsSync(path.join(root, f)), 'exists ' + f));
 
-console.log(`\n${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
+/* encrypted backup + CSV formula guard (async) */
+ok(C.residentsCSV({residents:[{unit:'1A',name:'=HYPERLINK("x")',type:'owner',shares:1,phone:'+852',email:'@x',moveIn:'',notes:'-note'}]}).includes("'=HYPERLINK"), 'CSV formula guard prefixes =');
+ok(C.toCSV([['@cmd'],['+1'],['-2']]).includes("'@cmd") && C.toCSV([['+1']]).includes("'+1"), 'CSV formula guard @/+/-');
+const encState = C.emptyState();
+encState.residents = [{id:'r9',unit:'9Z',name:'SecretResident',type:'owner',shares:1,phone:'91234567',email:'',moveIn:'',notes:''}];
+encState.aiAgents = [{name:'x',apiKey:'sk-' + '1234567890abcdef1234'}];
+C.encryptBackup(encState, 'correct horse battery').then(j => {
+  ok(C.isEncryptedBackup(j), 'encrypted backup recognised');
+  const raw = JSON.stringify(j);
+  ok(!raw.includes('SecretResident') && !raw.includes('91234567') && !raw.includes('sk-1234'), 'ciphertext hides resident/phone/key');
+  return C.decryptBackup(j, 'correct horse battery').then(plain => {
+    eq(C.importState(plain).residents[0].name, 'SecretResident', 'decrypt round-trip');
+    return C.decryptBackup(j, 'wrong passphrase').then(
+      () => ok(false, 'wrong passphrase must reject'),
+      () => ok(true, 'wrong passphrase rejected'));
+  });
+}).then(() => C.encryptBackup(encState, 'short').then(
+  () => ok(false, 'short passphrase must reject'),
+  () => ok(true, 'short passphrase rejected')))
+.then(() => { console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0); })
+.catch(e => { console.error(e); process.exit(1); });

@@ -1,1 +1,10 @@
-{"app": "PropertyOwnersHub", "notes": {"zh-Hant": "冇廣告版、免費、任何人都可以用：移除廣告示範位同去廣告開關，唔賣廣告、冇付費牆。", "zh-Hans": "无广告版、免费、任何人都可用：移除广告示范位和去广告开关，不卖广告、无付费墙。", "en": "Ad-free and free for everyone: removed the ad demo slot and paid no-ads toggle; no ads, no paywall."}, "released": "2026-12-19", "version": "1.0.1"}
+{
+  "app": "PropertyOwnersHub",
+  "version": "1.1.0",
+  "released": "2026-12-29",
+  "notes": {
+    "zh-Hant": "v1.1.0：加密備份（AES-GCM，備份密碼永不儲存、匯入自動辨認、錯密碼唔改現有資料）、CSV 公式注入防護。住戶資料只存裝置，免費冇廣告。",
+    "zh-Hans": "v1.1.0：加密备份（AES-GCM，备份密码永不储存、汇入自动辨认、错密码不改现有资料）、CSV 公式注入防护。住户资料只存装置，免费无广告。",
+    "en": "v1.1.0: encrypted backup (AES-GCM, passphrase never stored, auto-detected on import, wrong passphrase leaves data unchanged) and CSV formula-injection guard. Resident data stays on-device; free, no ads."
+  }
+}

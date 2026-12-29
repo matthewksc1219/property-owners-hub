@@ -3,7 +3,7 @@
    Fees are RECORDS ONLY: the app never collects money. */
 (function (root) {
   'use strict';
-  var VERSION = '1.0.1';
+  var VERSION = '1.1.0';
 
   function uid(prefix) {
     return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
@@ -168,6 +168,8 @@
   }
   function csvCell(v) {
     var s = String(v == null ? '' : v);
+    // formula-injection guard: spreadsheet apps must not execute cell text
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
     return s;
   }
@@ -408,6 +410,39 @@
     if (base.settings) delete base.settings.pinHash;
     return base;
   }
+
+  /* ---------- encrypted backup: AES-GCM-256 + PBKDF2-SHA256, passphrase never stored ---------- */
+  function b64enc(bytes) { var bin = ''; bytes.forEach(function (b) { bin += String.fromCharCode(b); }); return btoa(bin); }
+  function b64dec(str) { var bin = atob(str), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function isEncryptedBackup(j) {
+    return !!(j && j.format === 'propertyownershub-encrypted-backup' && j.ciphertext && j.salt && j.iv); }
+  function deriveKey(pass, salt, iterations, subtle) {
+    return subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey'])
+      .then(function (km) { return subtle.deriveKey(
+        { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' }, km,
+        { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }); }
+  function encryptBackup(state, pass, cryptoObj) {
+    cryptoObj = cryptoObj || globalThis.crypto;
+    if (!pass || String(pass).length < 8) return Promise.reject(new Error('passphrase-too-short'));
+    var salt = cryptoObj.getRandomValues(new Uint8Array(16));
+    var iv = cryptoObj.getRandomValues(new Uint8Array(12)), iterations = 210000;
+    return deriveKey(String(pass), salt, iterations, cryptoObj.subtle).then(function (key) {
+      return cryptoObj.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key,
+        new TextEncoder().encode(JSON.stringify(exportState(state))));
+    }).then(function (ct) {
+      return { format: 'propertyownershub-encrypted-backup', version: 1, app: 'PropertyOwnersHub',
+        kdf: 'PBKDF2-SHA256', iterations: iterations, salt: b64enc(salt), iv: b64enc(iv),
+        ciphertext: b64enc(new Uint8Array(ct)) }; }); }
+  function decryptBackup(j, pass, cryptoObj) {
+    cryptoObj = cryptoObj || globalThis.crypto;
+    if (!isEncryptedBackup(j)) return Promise.reject(new Error('not-encrypted-backup'));
+    var iterations = Math.min(Math.max(+j.iterations || 210000, 100000), 2000000);
+    return deriveKey(String(pass || ''), b64dec(j.salt), iterations, cryptoObj.subtle)
+      .then(function (key) { return cryptoObj.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64dec(j.iv) }, key, b64dec(j.ciphertext)); })
+      .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); }); }
+
   function containsSecret(text) {
     // used by tests / pre-upload scan: flag obvious key shapes
     return /(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/.test(String(text || ''));
@@ -457,6 +492,7 @@
     NOTICE_TEMPLATES: NOTICE_TEMPLATES, fillTemplate: fillTemplate, dueReminders: dueReminders,
     AI_PROVIDERS: AI_PROVIDERS, validateAgent: validateAgent, anonymisedSummary: anonymisedSummary,
     localInsights: localInsights, exportState: exportState, importState: importState,
+    isEncryptedBackup: isEncryptedBackup, encryptBackup: encryptBackup, decryptBackup: decryptBackup,
     containsSecret: containsSecret, compareVersion: compareVersion, demoState: demoState
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

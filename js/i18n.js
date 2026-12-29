@@ -39,7 +39,7 @@
     settingsTitle:'設定', buildingName:'大廈名稱', buildingAddress:'地址', ocName:'法團名稱', buildingContact:'管理處聯絡', language:'語言', mode:'模式', accessibility:'無障礙',
     role:'目前角色', roleAdmin:'管理員', roleCommittee:'委員', roleViewer:'唯讀', roleNote:'角色控制邊啲功能可以改；唯讀角色唔可以修改／匯出。',
     pinTitle:'PIN 鎖', pinNote:'PIN 只係本機防窺屏障，唔係加密。唔好同銀行密碼一樣。', setPin:'設定 PIN', removePin:'移除 PIN', enterPin:'輸入 PIN 解鎖', unlock:'解鎖', wrongPin:'PIN 唔正確', pinSet:'PIN 已設定', pinRemoved:'PIN 已移除', lockNow:'即刻上鎖',
-    backup:'備份／還原', exportBackup:'匯出備份 JSON（剔除 Key／PIN）', importBackup:'匯入備份 JSON', lastBackup:'上次備份', neverBackup:'未備份過，建議定期匯出',
+    backup:'備份／還原', exportBackup:'匯出備份 JSON（剔除 Key／PIN）', importBackup:'匯入備份 JSON', lastBackup:'上次備份', neverBackup:'未備份過，建議定期匯出', backupPass:'備份密碼（最少 8 字元，唔會儲存；唔記得就開唔返）', exportEncrypted:'匯出加密備份', encryptedHint:'住戶名冊同欠費資料敏感，交接俾其他委員建議用加密備份；匯入加密檔要先填同一密碼。', passTooShort:'密碼最少 8 字元', decryptFail:'解密失敗：密碼唔啱或檔案損壞，現有資料冇改變',
     updateAvailable:'有新版本', updateNow:'重新載入更新', updateLater:'遲啲先', version:'版本',
     readOnly:'唯讀角色唔可以做呢個動作', installHint:'可加入主畫面當 App 用；首次開啟需要網絡，之後可離線用。',
     nameCandidates:'名稱候選', footerNote:'樓管好幫手 v{version} · 本機優先 · 唔收款 · 通告唔自動發送 · 唔代替法律／會計意見（《建築物管理條例》第344章請查官方文本）'
@@ -81,7 +81,7 @@
     settingsTitle:'设定', buildingName:'大厦名称', buildingAddress:'地址', ocName:'法团名称', buildingContact:'管理处联络', language:'语言', mode:'模式', accessibility:'无障碍',
     role:'目前角色', roleAdmin:'管理员', roleCommittee:'委员', roleViewer:'只读', roleNote:'角色控制哪些功能可以改；只读角色不可以修改／汇出。',
     pinTitle:'PIN 锁', pinNote:'PIN 只是本机防窥屏障，不是加密。不要和银行密码一样。', setPin:'设定 PIN', removePin:'移除 PIN', enterPin:'输入 PIN 解锁', unlock:'解锁', wrongPin:'PIN 不正确', pinSet:'PIN 已设定', pinRemoved:'PIN 已移除', lockNow:'即刻上锁',
-    backup:'备份／还原', exportBackup:'汇出备份 JSON（剔除 Key／PIN）', importBackup:'汇入备份 JSON', lastBackup:'上次备份', neverBackup:'未备份过，建议定期汇出',
+    backup:'备份／还原', exportBackup:'汇出备份 JSON（剔除 Key／PIN）', importBackup:'汇入备份 JSON', lastBackup:'上次备份', neverBackup:'未备份过，建议定期汇出', backupPass:'备份密码（最少 8 字元，不会储存；忘记就打不开）', exportEncrypted:'汇出加密备份', encryptedHint:'住户名册和欠费资料敏感，交接给其他委员建议用加密备份；汇入加密档要先填同一密码。', passTooShort:'密码最少 8 字元', decryptFail:'解密失败：密码不对或档案损坏，现有资料没有改变',
     updateAvailable:'有新版本', updateNow:'重新载入更新', updateLater:'稍后再说', version:'版本',
     readOnly:'只读角色不可以做这个动作', installHint:'可加入主画面当 App 用；首次开启需要网络，之后可离线用。',
     nameCandidates:'名称候选', footerNote:'楼管好帮手 v{version} · 本机优先 · 不收款 · 通告不自动发送 · 不代替法律／会计意见（《建筑物管理条例》第344章请查官方文本）'
@@ -123,7 +123,7 @@
     settingsTitle:'Settings', buildingName:'Building name', buildingAddress:'Address', ocName:'Owners\u2019 corporation name', buildingContact:'Management office contact', language:'Language', mode:'Mode', accessibility:'Accessibility',
     role:'Current role', roleAdmin:'Admin', roleCommittee:'Committee', roleViewer:'View only', roleNote:'Roles control what can be changed; view-only cannot edit or export.',
     pinTitle:'PIN lock', pinNote:'PIN is a local privacy screen, not encryption. Do not reuse your bank PIN.', setPin:'Set PIN', removePin:'Remove PIN', enterPin:'Enter PIN to unlock', unlock:'Unlock', wrongPin:'Incorrect PIN', pinSet:'PIN set', pinRemoved:'PIN removed', lockNow:'Lock now',
-    backup:'Backup / restore', exportBackup:'Export backup JSON (keys/PIN excluded)', importBackup:'Import backup JSON', lastBackup:'Last backup', neverBackup:'No backup yet; export regularly',
+    backup:'Backup / restore', exportBackup:'Export backup JSON (keys/PIN excluded)', importBackup:'Import backup JSON', lastBackup:'Last backup', neverBackup:'No backup yet; export regularly', backupPass:'Backup passphrase (min 8 characters, never stored; forgotten = unrecoverable)', exportEncrypted:'Export encrypted backup', encryptedHint:'Resident and arrears data is sensitive: use an encrypted backup when handing over to other committee members. Enter the same passphrase before importing an encrypted file.', passTooShort:'Passphrase must be at least 8 characters', decryptFail:'Decryption failed: wrong passphrase or damaged file; current data unchanged',
     updateAvailable:'A new version is available', updateNow:'Reload to update', updateLater:'Later', version:'Version',
     readOnly:'View-only role cannot do this', installHint:'Add to home screen to use as an app; first open needs network, then works offline.',
     nameCandidates:'Name candidates', footerNote:'PropertyOwnersHub v{version} · Local-first · No money collection · Notices never auto-sent · Not legal/accounting advice (check Cap. 344 official text)'

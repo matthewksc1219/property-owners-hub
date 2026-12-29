@@ -1,6 +1,6 @@
 /* 樓管好幫手 service worker: cache-first app shell. First open needs network, then offline.
    Never caches version.json (update check) or any API/AI request. */
-var CACHE = 'propertyownershub-v1.0.1';
+var CACHE = 'propertyownershub-v1.1.0';
 var SHELL = ['./', 'index.html', 'css/styles.css', 'js/core.js', 'js/i18n.js', 'js/app.js',
   'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-180.png'];
 self.addEventListener('install', function (e) {

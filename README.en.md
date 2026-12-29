@@ -1,4 +1,4 @@
-# PropertyOwnersHub v1.0.1
+# PropertyOwnersHub v1.1.0
 
 Property / Owners' Corporation platform — pure front-end PWA, zero dependencies, local-first. Resident data stays on the device; nothing is uploaded.
 
@@ -10,3 +10,5 @@ Boundaries: no money collection, no auto-sent notices, not legal/accounting advi
 ## License
 
 MIT License — open source, free for anyone to use. See [LICENSE](LICENSE).
+
+- **Encrypted backup**: AES-GCM export (passphrase min 8 characters, never stored), auto-detected on import, wrong passphrase leaves data unchanged; CSV formula-injection guard
